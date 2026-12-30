@@ -1,0 +1,35 @@
+# AGENTS.md — Pinguchess (v1, 100% Free Browser-First Chess AI Coach)
+
+## Stack
+- Vite + React + TypeScript (`strict: true`)
+- Tailwind CSS (configured cleanly for the installed major version)
+- Chessground + `chess.js`
+- Stockfish WASM running inside a Web Worker
+- Zustand (state), `i18next` + `react-i18next` (AR RTL / EN LTR), Recharts, Lucide React, `react-router-dom` (`HashRouter`), Zod, `lz-string`, Vitest
+
+## Architecture Rules (Strict)
+1. `src/core/` MUST be pure TypeScript — ZERO imports from React, DOM APIs, or browser UI libraries.
+2. `src/workers/` handles heavy computation (`stockfish.worker.ts`) off the main thread, checking `self.crossOriginIsolated` and falling back automatically to single-thread WASM.
+3. Static assets (`public/stockfish/`, `public/openings/`) MUST stay in `public/` — NEVER import or bundle them inside `src/`.
+4. Scope is STRICTLY **v1**. Do NOT create v2/v3 files yet (no `duckdb`, `suspicionScore`, `fairplay`, `repertoireDiff`, `spacedRepetition`, `webllm`).
+5. Inspect existing files before editing. Only modify files directly required by the current task, and do not rename existing public exports unless explicitly requested.
+6. Keep every file concise and clean; never hardcode user-facing UI strings outside `src/i18n/locales/{ar,en}/`.
+
+## RTL / LTR & Chessground Rules
+- Use Tailwind logical properties ONLY (`ms-`, `me-`, `ps-`, `pe-`, `start-`, `end-`, `text-start`) — avoid `ml-`, `mr-`, `pl-`, `pr-`, `left-`, `right-`.
+- Wrap `ChessgroundBoard`, SAN move tokens (`Nf3`, `O-O-O`, `Rxe6+`), `EvalBar`, numeric evals (`+1.4`, `M3`), `AdvantageGraph`, and `%clk` clocks with `.ltr-isolate` (`direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums;`).
+- Instantiate Chessground ONCE using `useRef` + `useEffect`; update position, arrows, and shapes ONLY via `api.set(...)`. Never remount on re-render.
+- Subscribe `EvalBar` and engine stats to granular Zustand selectors so rapid Stockfish updates do not re-render unrelated components.
+
+## Licensing, Security & Privacy
+- Keep `LICENSE` (verbatim GNU GPLv3) and `THIRD_PARTY_NOTICES.md` accurate whenever dependencies or assets are added.
+- Validate external API responses (Chess.com, Lichess, BYOK) with Zod schemas.
+- BYOK API keys stay strictly in the browser (`sessionStorage` by default, or `localStorage` only on explicit user opt-in) and call provider APIs directly with no proxy server. Never log or commit API keys.
+- Never render untrusted strings or LLM outputs via `dangerouslySetInnerHTML`.
+
+## Mandatory Verification Before Finishing ANY Task
+Run all three commands and fix every error WITHOUT weakening TypeScript strictness, adding `@ts-ignore` / `any`, or deleting/skipping tests:
+1. `npx tsc --noEmit`
+2. `npx vitest run`
+3. `npm run build`
+At the end of every task, list all created/modified files and report the exact pass/fail result of each verification command.
