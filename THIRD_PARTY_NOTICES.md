@@ -16,5 +16,6 @@ It relies on (or will incorporate during v1 setup) the following third-party ope
 - **Lichess Open Chess Openings** — ECO codes and opening names dataset (`public/openings/`)
   - Upstream: https://github.com/lichess-org/chess-openings
   - License: CC0-1.0 (Public Domain Dedication)
+  - Note: Record the exact dataset commit/version when added in Step 6.
 
 Additional runtime and dev dependencies (React, Vite, Tailwind CSS, Zustand, i18next, Recharts, Lucide React, React Router, Zod, lz-string, Vitest) remain governed by their respective licenses listed in `node_modules/` and `package-lock.json`.

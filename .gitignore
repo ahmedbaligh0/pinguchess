@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local agent tooling (NTFS junctions into committed .agents/skills/)
+.claude/
