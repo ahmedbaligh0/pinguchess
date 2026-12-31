@@ -3,9 +3,9 @@
 ## Stack
 - Vite + React + TypeScript (`strict: true`)
 - Tailwind CSS (configured cleanly for the installed major version)
-- Chessground + `chess.js`
+- `@lichess-org/chessground` + `chess.js`
 - Stockfish WASM running inside a Web Worker
-- Zustand (state), `i18next` + `react-i18next` (AR RTL / EN LTR), Recharts, Lucide React, `react-router-dom` (`HashRouter`), Zod, `lz-string`, Vitest
+- Zustand (state), `i18next` + `react-i18next` (AR RTL / EN LTR), Recharts, Lucide React, `react-router` (`HashRouter`), Zod, `lz-string`, Vitest
 
 ## Architecture Rules (Strict)
 1. `src/core/` MUST be pure TypeScript — ZERO imports from React, DOM APIs, browser UI libraries, or network APIs (`fetch`, `XMLHttpRequest`, `WebSocket`).

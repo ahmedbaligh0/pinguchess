@@ -16,7 +16,7 @@ Small, verified phases. Run every exit check in Windows PowerShell 5.1, one comm
 - Exit: `npx tsc -b` ✅, `npm run build` ✅ (Vitest not installed yet).
 
 ## Step 4 — Scaffold + stack
-- 4.1 Install: chessground, chess.js, zustand, i18next, react-i18next, recharts, lucide-react, react-router-dom, zod, lz-string, tailwindcss, vitest (+ jsdom / @testing-library/react as needed).
+- 4.1 Install: @lichess-org/chessground (replaces deprecated `chessground`), chess.js, zustand, i18next, react-i18next, recharts, lucide-react, react-router (v8, `HashRouter` from `react-router`), zod, lz-string, tailwindcss, @tailwindcss/vite, vitest, jsdom, @testing-library/react, @testing-library/jest-dom, @types/lz-string.
 - 4.2 Folder skeleton: `core/ workers/ services/ store/ features/ i18n/locales/{ar,en}/ tests/`.
 - 4.3 Tailwind wired for the installed major version; logical properties only.
 - 4.4 i18n AR (RTL) / EN (LTR) toggle (`<html lang dir>`), HashRouter shell, replace template UI.
